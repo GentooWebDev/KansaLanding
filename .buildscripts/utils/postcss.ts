@@ -22,3 +22,37 @@ export async function transformCSS(
 
   return result.css;
 }
+
+const mixins: Record<string, postcss.ChildNode[] | undefined> = {};
+
+function SimpleMixin(): postcss.Plugin {
+  return {
+    postcssPlugin: "Simple Mixin",
+    AtRule: {
+      mixin: (atRule) => {
+        const params = atRule.params.split(" ");
+
+        if (params.shift() === "define") define(params);
+        else use(params);
+
+        function define(params: string[]) {
+          if (!name.match(/[a-zA-Z0-9]+/)) {
+            throw atRule.error(
+              'Mixin names must only contain alphanumeric characters and dashes "-"!',
+              { word: name },
+            );
+          }
+
+          atRule.each((node) => {
+            if (mixins[name]?.push(node) === undefined) {
+              mixins[name] = [node];
+            }
+          });
+        }
+
+        function use(params: string[]) {
+        }
+      },
+    },
+  };
+}

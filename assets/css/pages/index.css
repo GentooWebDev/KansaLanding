@@ -1,5 +1,7 @@
 @layer page {
   #stores {
+    grid-template-rows: auto auto 1fr auto;
+
     /* Taken from .row in components.css */
     @media (max-width: 600px) {
       display: flex;
@@ -10,7 +12,9 @@
     > div {
       display: grid;
       grid-template-columns: 1fr;
-      grid-template-rows: auto auto 1fr auto;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 4;
+
       gap: var(--spacing);
 
       background-color: var(--accent-colour);
